@@ -8,18 +8,15 @@ use Illuminate\Validation\Rule;
 
 class UpdateCourierRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
+
     public function rules(): array
     {
-        /** @var Courier|null $courier */
-        $courier = $this->route('courier');
-        $courierId = $courier?->id;
+        $routeCourier = $this->route('courier');
+        $courierId = $routeCourier instanceof Courier ? $routeCourier->id : $routeCourier;
 
         return [
             'code' => ['sometimes', 'required', 'string', 'max:30', Rule::unique('couriers', 'code')->ignore($courierId)],
